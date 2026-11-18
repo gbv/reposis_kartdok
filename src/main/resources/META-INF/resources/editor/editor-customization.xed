@@ -169,6 +169,7 @@
     <xed:remove ref="sdnb.repeat" />
     <xed:include ref="subject.simple.required" after="abstract.simple" />
     <xed:remove ref="subject.simple" />
+    <xed:include ref="geographicAndCartographics" after="subject.simple.required" />
     <xed:remove ref="shelfmark" />
     <xed:include ref="identifier.issn.fixed" after="identifier.issn"  />
     <xed:remove ref="identifier.issn" />
