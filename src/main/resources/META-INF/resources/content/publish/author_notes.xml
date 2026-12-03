@@ -28,7 +28,7 @@
 
 <ul>
 	<li style="margin-left: 40px;">Um den Publikationsservice <strong>KartDok nutzen</strong> zu können, müssen Sie sich in KartDok <em><strong>einmalig <a href="../../authorization/new-author.xed?action=register">registrieren</a></strong></em>. Nach erfolgter Registrierung haben Sie als Inhaber:in der jeweiligen Urheberrechte die Möglichkeit, in Übereinstimmung mit dieser verbindlichen <a href="policy.xml">Publikationsleitlinie</a> beliebig viele Dokumente auf KartDok zu veröffentlichen.</li>
-	<li style="margin-left: 40px;">Den <strong>Publikationsvorgang starten</strong> Sie bitte durch Ihre <strong><em><a href="../../servlets//MCRLoginServlet?url=../content/index.xmll">Anmeldung</a> (Login)</em></strong> am Server. Danach stehen Ihnen unter dem Menüpunkt „<strong><em>Dokument einreichen</em></strong>“ unsere Web-Formulare zur Übermittlung Ihrer Dokumente an KartDok zur Verfügung.</li>
+	<li style="margin-left: 40px;">Den <strong>Publikationsvorgang starten</strong> Sie bitte durch Ihre <strong><em><a href="../../servlets/MCRLoginServlet?url=%2Fcontent%2Findex.xml">Anmeldung</a> (Login)</em></strong> am Server. Danach stehen Ihnen unter dem Menüpunkt „<strong><em>Dokument einreichen</em></strong>“ unsere Web-Formulare zur Übermittlung Ihrer Dokumente an KartDok zur Verfügung.</li>
 	<li style="margin-left: 40px;">Im <strong>Web-Formular</strong> können Sie die <strong><em>bibliographischen Metadaten Ihres Beitrags erfassen und speichern</em></strong>. Für den <em><strong>Upload Ihres Dokuments</strong></em> nutzen Sie bitte ebenfalls dieses Web-Formular.</li>
 	<li style="margin-left: 40px;">Den vollständig ausgefüllten und mit Ihrer (digitalen) Unterschrift versehenen <strong>Publikationsvertrag</strong> im Dateiformat PDF senden Sie bitte<strong><em> per E-Mail an</em></strong>: <a href="mailto:kartdok@sbb.spk-berlin.de">kartdok@sbb.spk-berlin.de</a>.
 	<ul>
@@ -146,7 +146,7 @@
 
 <ul>
 	<li>For being able to <strong>use</strong> the publication service <strong>KartDok</strong>, you first have to <em><strong><a href="../../authorization/new-author.xed?action=register">register</a></strong></em> only once at KartDok. After the registration, you, as the copyright holder, have the possibility, in accordance with this binding <a href="policy.xml">publication guideline</a>, to publish an unlimited number of documents in KartDok.</li>
-	<li>You <strong>start the publication procedure</strong> by a <em><strong><a href="../../servlets//MCRLoginServlet?url=../content/index.xmll">log-in</a></strong></em> at the server. Then our web forms are available under the menu point „<strong><em>Submit document</em></strong>“ for the transfer of your documents to KartDok.</li>
+	<li>You <strong>start the publication procedure</strong> by a <em><strong><a href="../../servlets/MCRLoginServlet?url=%2Fcontent%2Findex.xml">log-in</a></strong></em> at the server. Then our web forms are available under the menu point „<strong><em>Submit document</em></strong>“ for the transfer of your documents to KartDok.</li>
 	<li>The <strong>web form</strong> allows you <em><strong>to register and save the bibliographic metadata of your contribution</strong></em>. For uploading your document please also use the same web form.</li>
 	<li>Please send the the fully completed and digitally signed publishing agreement in PDF data format via email to: <a href="mailto:kartdok@sbb.spk-berlin.de">kartdok@sbb.spk-berlin.de</a>.
 	<ul>

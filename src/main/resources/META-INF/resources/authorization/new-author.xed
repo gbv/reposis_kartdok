@@ -13,7 +13,7 @@
     </p>
     <p>
       Mit Ihren Zugangsdaten können Sie sich nun jederzeit am Server von KartDok
-      <a href="../servlets/MCRLoginServlet?url=../content/index.xml">anmelden,</a>
+      <a href="../servlets/MCRLoginServlet?url=%2Fcontent%2Findex.xml">anmelden</a>,
       um beliebig viele Beiträge im Open Access zu publizieren.
     </p>
   </section>
@@ -29,7 +29,7 @@
     </p>
     <p>
       With your access data, you can now
-      <a href="../servlets/MCRLoginServlet?url=../content/index.xml">log in</a>
+      <a href="../servlets/MCRLoginServlet?url=%2Fcontent%2Findex.xml">log in</a>
       to the KartDok server at any time to publish as many contributions as you wish in Open Access.
     </p>
   </section>
