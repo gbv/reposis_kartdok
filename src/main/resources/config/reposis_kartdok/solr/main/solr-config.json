@@ -46,7 +46,8 @@
       },
       "appends": {
         "fq": [
-          "state:published OR (*:* AND !state:*)"
+          "objectType:mods",
+          "state:published"
         ]
       },
       "invariants": {

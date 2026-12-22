@@ -17,4 +17,13 @@
     <dispatcher>FORWARD</dispatcher>
   </filter-mapping>
 
+  <filter>
+    <filter-name>ObjectTypeSolrParameterFilter</filter-name>
+    <filter-class>de.gbv.reposis.kartdok.solr.ObjectTypeSolrParameterFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>ObjectTypeSolrParameterFilter</filter-name>
+    <servlet-name>MCRSolrSelectProxyServlet</servlet-name>
+  </filter-mapping>
+
 </web-fragment>
