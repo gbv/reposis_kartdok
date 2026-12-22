@@ -70,10 +70,19 @@
             <xsl:variable name="handlerPattern" select="concat('/servlets/solr/', .)"/>
             <xsl:if test="contains($RequestURL, $handlerPattern)">
               <xsl:variable name="afterHandler" select="substring-after($RequestURL, $handlerPattern)"/>
+              <!-- START kartdok adaption -->
+              <!--
               <xsl:if test="
                 $afterHandler = '' or
                 starts-with($afterHandler, '?') or
                 starts-with($afterHandler, '&amp;')">
+              -->
+              <xsl:if test="
+                $afterHandler = '' or
+                starts-with($afterHandler, '?') or
+                starts-with($afterHandler, ';') or
+                starts-with($afterHandler, '&amp;')">
+              <!-- END kartdok adaption -->
                 <xsl:text>true</xsl:text>
               </xsl:if>
             </xsl:if>
@@ -85,10 +94,47 @@
           <div class="search_box">
 
             <!-- Check if 'condQuery' exists and extract its value if it does -->
+            <!-- START kartdok adaption -->
+            <!--
             <xsl:variable name="condQuery" select="/response/lst[@name='responseHeader']/lst[@name='params']/str[@name='condQuery']" />
+            -->
+            <xsl:variable name="isSelectRequest" select="contains($RequestURL, '/servlets/solr/select')" />
+            <xsl:variable name="condQueryParam" select="/response/lst[@name='responseHeader']/lst[@name='params']/str[(not($isSelectRequest) and @name='condQuery') or ($isSelectRequest and @name='q')]" />
+            <!-- END kartdok adaption -->
 
             <!-- Check if 'initialCondQuery' exists and extract its value if it does -->
+            <!-- START kartdok adaption -->
+            <!--
             <xsl:variable name="initialCondQuery" select="/response/lst[@name='responseHeader']/lst[@name='params']/str[@name='initialCondQuery']" />
+            -->
+            <xsl:variable name="initialCondQueryParam" select="/response/lst[@name='responseHeader']/lst[@name='params']/str[@name='initialCondQuery']" />
+            <xsl:variable name="initialCondQuery">
+              <xsl:choose>
+                <xsl:when test="$initialCondQueryParam">
+                  <xsl:value-of select="$initialCondQueryParam" />
+                </xsl:when>
+                <xsl:when test="contains($condQueryParam, ' OR ')">
+                  <xsl:value-of select="concat('(', $condQueryParam, ')')" />
+                </xsl:when>
+                <xsl:when test="string-length($condQueryParam) &gt; 0">
+                  <xsl:value-of select="$condQueryParam" />
+                </xsl:when>
+                <xsl:otherwise>
+                  <xsl:value-of select="'*'" />
+                </xsl:otherwise>
+              </xsl:choose>
+            </xsl:variable>
+            <xsl:variable name="condQuery">
+              <xsl:choose>
+                <xsl:when test="$initialCondQueryParam">
+                  <xsl:value-of select="$condQueryParam" />
+                </xsl:when>
+                <xsl:otherwise>
+                  <xsl:value-of select="$initialCondQuery" />
+                </xsl:otherwise>
+              </xsl:choose>
+            </xsl:variable>
+            <!-- END kartdok adaption -->
 
             <!-- Check if 'fq' exists and extract its value if it does -->
             <xsl:variable name="fq">
@@ -172,6 +218,14 @@
                   <input type="hidden" id="fq" name="fq" value="{$fq}"/>
                 </xsl:otherwise>
               </xsl:choose>
+
+              <!-- START kartdok adaption -->
+              <xsl:for-each select="/response/lst[@name='responseHeader']/lst[@name='params']/*[@name='fq']/descendant-or-self::str[string-length(.) &gt; 0]">
+                <xsl:if test="not(. = $fq) and not(. = 'objectType:mods') and not(starts-with(., 'content:'))">
+                  <input type="hidden" name="fq" value="{.}" />
+                </xsl:if>
+              </xsl:for-each>
+              <!-- END kartdok adaption -->
 
               <!-- Hidden elements with request parameters -->
               <input type="hidden" id="initialCondQuerySecond" name="initialCondQuery" value="{$initialCondQuery}"/>
@@ -325,7 +379,7 @@
                       <!--
                       <xsl:when test="$resolver = 'find'">
                       -->
-                      <xsl:when test="$resolver = 'find' or $resolver = 'findPublic'">
+                      <xsl:when test="starts-with($resolver, 'find')">
                       <!-- END kartdok adaption -->
                         <xsl:value-of select="'condQuery'" />
                       </xsl:when>
