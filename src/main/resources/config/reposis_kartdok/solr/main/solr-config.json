@@ -116,5 +116,60 @@
         "f.modifiedby.facet.mincount": "1000"
       }
     }
+  },
+  {
+    "update-requestHandler": {
+      "name": "/mods_name",
+      "class": "solr.StandardRequestHandler",
+      "defaults": {
+        "defType": "edismax",
+        "echoParams": "explicit",
+        "rows": "20",
+        "fl": "*,score",
+        "mask": "modules/mods/search-simplemods.xml",
+        "wt": "xml",
+        "qs": "5",
+        "start": "0",
+        "q.alt": "*:* -objectType:data_file -objectType:derivate",
+        "sort": "mods.dateIssued desc, score desc",
+        "tie": "0.1",
+        "hl": "true"
+      },
+      "appends": {
+        "qf": "mods.name",
+        "pf": "mods.name",
+        "fq": [
+          "objectType:mods",
+          "state:published"
+        ]
+      }
+    }
+  },
+  {
+    "update-requestHandler": {
+      "name": "/parent",
+      "class": "solr.StandardRequestHandler",
+      "defaults": {
+        "defType": "edismax",
+        "echoParams": "explicit",
+        "rows": "20",
+        "fl": "*,score",
+        "mask": "modules/mods/search-simplemods.xml",
+        "wt": "xml",
+        "qs": "5",
+        "start": "0",
+        "q.alt": "*:* -objectType:data_file -objectType:derivate",
+        "sort": "mods.dateIssued desc",
+        "tie": "0.1"
+      },
+      "appends": {
+        "qf": "parent",
+        "pf": "parent",
+        "fq": [
+          "objectType:mods",
+          "state:published"
+        ]
+      }
+    }
   }
 ]
